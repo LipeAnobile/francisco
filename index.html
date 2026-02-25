@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+     <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francisco Melo | Consultoria Especializada em Consórcio Porto Seguro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 34, 68, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(0, 229, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(0, 229, 255, 0.3);
+        }
+
+        .neon-text { color: #00e5ff; text-shadow: 0 0 8px rgba(0, 229, 255, 0.4); }
+        
+        /* Moving Gradient CTA Button */
+        .animate-gradient-cta {
+            background: linear-gradient(-45deg, #00e5ff, #0080ff, #0891b2, #00e5ff);
+            background-size: 300% 300%;
+            animation: gradientShift 5s ease infinite;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hero Image */
+        #home {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-image: linear-gradient(to right, rgba(0, 26, 51, 0.95), rgba(0, 26, 51, 0.4)), url('https://i.postimg.cc/kGPqddk6/testee.jpg');
+        }
+
+        @media (max-width: 768px) {
+            #home {
+                background-image: linear-gradient(to top, rgba(0, 26, 51, 1), rgba(0, 26, 51, 0.6)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800');
+                background-position: top center;
+            }
+        }
+
+        /* WhatsApp Button Float */
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background-color: #25d366; color: #FFF; border-radius: 50px;
+            text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 100; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s; animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .type-card, .testimonial-card, .mito-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .type-card:hover, .testimonial-card:hover, .mito-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -15px rgba(0, 26, 51, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 leading-normal">
+
+    <!-- WhatsApp Button Float -->
+    <a href="https://wa.me/5515991668687" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header Glass -->
+    <header class="fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-12 lg:px-24 py-4">
+            <div class="glass-dark rounded-2xl px-4 md:px-6 py-3 flex justify-between items-center border-white/5 shadow-2xl">
+                <div class="flex items-center gap-3">
+                    <div>
+                        <h1 class="font-bold text-white text-xs md:text-base leading-none">Francisco Melo</h1>
+                        <p class="text-[8px] md:text-[9px] uppercase tracking-[0.2em] text-blue-300 font-semibold mt-1">Consultoria Porto Seguro</p>
+                    </div>
+                </div>
+                <nav class="hidden lg:flex gap-6 text-[10px] font-bold uppercase tracking-widest text-blue-100/70">
+                    <a href="#home" class="hover:text-cyan-400 transition-colors">Home</a>
+                    <a href="#consultoria" class="hover:text-cyan-400 transition-colors">Consultoria</a>
+                    <a href="#tipos" class="hover:text-cyan-400 transition-colors">Tipos</a>
+                    <a href="#mitos" class="hover:text-cyan-400 transition-colors">Mitos</a>
+                    <a href="#historias" class="hover:text-cyan-400 transition-colors">Histórias</a>
+                </nav>
+                <a href="https://wa.me/5515991668687" class="glass-btn text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-[10px] md:text-xs font-bold uppercase tracking-wider">
+                    Contato
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1️⃣ HERO -->
+    <section id="home" class="relative min-h-[90vh] flex items-center pt-32 pb-24 text-white overflow-hidden">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+            <div class="max-w-4xl space-y-6 md:space-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10 text-[10px] md:text-xs font-bold uppercase tracking-widest neon-text">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> Especialista em Património
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl lg:text-8xl font-black leading-[1.1] tracking-tight">
+                    Conquiste seu imóvel <br class="hidden md:block"> <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">sem juros</span> abusivos.
+                </h2>
+                
+                <p class="text-lg md:text-2xl text-blue-100/80 max-w-2xl leading-relaxed font-light">
+                    O consórcio inteligente para quem quer sair do aluguel ou investir no futuro com planejamento de elite e suporte estratégico.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="https://wa.me/5515991668687" class="animate-gradient-cta text-blue-950 px-8 md:px-10 py-4 md:py-5 rounded-2xl font-black text-center hover:scale-105 transition-all shadow-xl hover:shadow-cyan-400/40 flex items-center justify-center gap-3 group text-base md:text-lg">
+                        CONSULTAR AGORA <i data-lucide="arrow-right" class="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="pt-8 flex items-center gap-4">
+                    <div class="glass p-2 md:p-3 rounded-2xl border-white/20 flex items-center gap-3 md:gap-4">
+                        <img src="https://i.postimg.cc/GpBt9xJ7/franciso-consorcio.jpg" alt="Francisco" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-cyan-400 shadow-lg object-cover">
+                        <div>
+                            <p class="font-bold text-white text-xs md:text-sm">Francisco Melo</p>
+                            <p class="text-[8px] md:text-[10px] text-cyan-400 font-medium uppercase tracking-wider">Consultor Certificado Porto Seguro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2️⃣ CONSULTORIA -->
+    <section id="consultoria" class="py-20 md:py-32 overflow-hidden bg-white">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 grid lg:grid-cols-2 gap-12 md:gap-20 items-center">
+            <div class="relative order-2 lg:order-1">
+                <img src="https://i.postimg.cc/GpBt9xJ7/franciso-consorcio.jpg" alt="Francisco Melo" class="rounded-[2.5rem] md:rounded-[3rem] shadow-2xl  w-full object-cover">
+                <div class="absolute -bottom-6 -right-4 md:-bottom-8 md:-right-8 glass-dark p-6 md:p-8 rounded-2xl md:rounded-3xl border-blue-900/10 shadow-xl max-w-[250px] md:max-w-xs">
+                    <p class="text-white font-bold text-base md:text-lg mb-2">Transparência Total</p>
+                    <p class="text-blue-200/70 text-[10px] md:text-sm italic leading-relaxed">"Meu objetivo não é vender planos, mas sim construir soluções financeiras reais."</p>
+                </div>
+            </div>
+            <div class="space-y-6 md:order-2">
+                <h3 class="text-3xl md:text-4xl font-black text-blue-900 leading-tight">Consultoria que entende o seu momento financeiro.</h3>
+                <p class="text-slate-500 text-base md:text-lg leading-relaxed">
+                    O consórcio Porto Seguro é a ferramenta mais poderosa para alavancagem de património no Brasil, e com a orientação correta, você chega lá mais rápido.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0"><i data-lucide="check" class="w-4 h-4"></i></div>
+                        <p class="text-sm font-semibold text-slate-700">Análise de lances.</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0"><i data-lucide="check" class="w-4 h-4"></i></div>
+                        <p class="text-sm font-semibold text-slate-700">Estratégias com FGTS.</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0"><i data-lucide="check" class="w-4 h-4"></i></div>
+                        <p class="text-sm font-semibold text-slate-700">Acompanhamento ativo.</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0"><i data-lucide="check" class="w-4 h-4"></i></div>
+                        <p class="text-sm font-semibold text-slate-700">Planos sob medida.</p>
+                    </div>
+                </div>
+                <div class="pt-4">
+                    <a href="https://wa.me/5515991668687" class="group flex items-center gap-4 text-blue-900 font-black text-base md:text-lg">
+                        Começar planejamento agora 
+                        <span class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-blue-900 text-white flex items-center justify-center group-hover:translate-x-3 transition-transform">
+                            <i data-lucide="arrow-right" class="w-4 h-4 md:w-5 md:h-5"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ TIPOS DE CONSÓRCIO -->
+    <section id="tipos" class="py-20 md:py-32 bg-slate-50 relative overflow-hidden">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 relative z-10 text-center">
+            <div class="mb-12 md:mb-16 space-y-4">
+                <span class="text-blue-600 font-black text-xs uppercase tracking-[0.3em]">Nossos Serviços</span>
+                <h3 class="text-3xl md:text-5xl font-black text-blue-950 uppercase italic leading-tight">Tipos de Consórcio</h3>
+                <p class="text-slate-500 text-base md:text-lg max-w-2xl mx-auto">Opções estrategicamente planejadas para seus objetivos.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Imóvel -->
+                <div class="type-card bg-white p-3 md:p-4 rounded-[2.5rem] md:rounded-[3rem] border border-slate-100 flex flex-col group h-full">
+                    <div class="w-full h-40 md:h-48 rounded-[1.8rem] md:rounded-[2.2rem] overflow-hidden mb-6 md:mb-8">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=400" alt="Consórcio de Imóvel" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="px-4 md:px-6 flex flex-col flex-grow items-center">
+                        <h4 class="text-xl md:text-2xl font-black text-blue-950 mb-3 md:mb-4">Consórcio de Imóvel</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 md:mb-8 flex-grow">Adquira o imóvel dos seus sonhos com condições acessíveis e sem juros acumulativos.</p>
+                        <a href="https://wa.me/5515991668687" class="text-blue-900 font-bold flex items-center gap-2 group/link pb-4">
+                            Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Veículo -->
+                <div class="type-card bg-white p-3 md:p-4 rounded-[2.5rem] md:rounded-[3rem] border border-slate-100 flex flex-col group h-full">
+                    <div class="w-full h-40 md:h-48 rounded-[1.8rem] md:rounded-[2.2rem] overflow-hidden mb-6 md:mb-8">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=400" alt="Consórcio de Veículo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="px-4 md:px-6 flex flex-col flex-grow items-center">
+                        <h4 class="text-xl md:text-2xl font-black text-blue-950 mb-3 md:mb-4">Consórcio de Veículo</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 md:mb-8 flex-grow">Seu carro novo com parcelas descomplicadas e um processo totalmente transparente.</p>
+                        <a href="https://wa.me/5515991668687" class="text-blue-900 font-bold flex items-center gap-2 group/link pb-4">
+                            Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Investimento -->
+                <div class="type-card bg-white p-3 md:p-4 rounded-[2.5rem] md:rounded-[3rem] border border-slate-100 flex flex-col group h-full">
+                    <div class="w-full h-40 md:h-48 rounded-[1.8rem] md:rounded-[2.2rem] overflow-hidden mb-6 md:mb-8">
+                        <img src="https://images.unsplash.com/photo-1579532566599-71774fa701cd?auto=format&fit=crop&q=80&w=400" alt="Consórcio de Investimento" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="px-4 md:px-6 flex flex-col flex-grow items-center">
+                        <h4 class="text-xl md:text-2xl font-black text-blue-950 mb-3 md:mb-4">Consórcio de Investimento</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6 md:mb-8 flex-grow">Rentabilidade segura com produtos planejados para o longo prazo e alavancagem.</p>
+                        <a href="https://wa.me/5515991668687" class="text-blue-900 font-bold flex items-center gap-2 group/link pb-4">
+                            Saiba mais <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ MITOS -->
+    <section id="mitos" class="py-20 md:py-32 bg-[#f4faff] relative overflow-hidden">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 relative z-10 text-center">
+            <div class="mb-12 md:mb-16 space-y-4">
+                <span class="text-rose-400 font-black text-xs uppercase tracking-[0.3em]">Esclarecendo Dúvidas</span>
+                <h3 class="text-3xl md:text-5xl font-black text-blue-950 uppercase italic leading-tight">Mitos sobre consórcio</h3>
+                <p class="text-slate-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">Nem tudo o que você ouviu é verdade.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 text-center">
+                <div class="mito-card bg-white/80 backdrop-blur-sm p-8 rounded-[2rem] border border-white/50 flex flex-col">
+                    <div class="mb-6 space-y-3">
+                        <div class="text-rose-400 font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2"><i data-lucide="x-circle" class="w-4 h-4"></i> Mito</div>
+                        <h4 class="text-lg md:text-xl font-black text-slate-800 leading-tight">“Consórcio demora muito”</h4>
+                    </div>
+                    <div class="w-12 h-[1px] bg-slate-100 mx-auto mb-6"></div>
+                    <div class="space-y-3">
+                        <div class="text-cyan-500 font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> Verdade</div>
+                        <p class="text-slate-500 text-sm leading-relaxed">Depende da estratégia e planejamento de lance que você utiliza.</p>
+                    </div>
+                </div>
+                <div class="mito-card bg-white/80 backdrop-blur-sm p-8 rounded-[2rem] border border-white/50 flex flex-col">
+                    <div class="mb-6 space-y-3">
+                        <div class="text-rose-400 font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2"><i data-lucide="x-circle" class="w-4 h-4"></i> Mito</div>
+                        <h4 class="text-lg md:text-xl font-black text-slate-800 leading-tight">“Nunca sou contemplado”</h4>
+                    </div>
+                    <div class="w-12 h-[1px] bg-slate-100 mx-auto mb-6"></div>
+                    <div class="space-y-3">
+                        <div class="text-cyan-500 font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> Verdade</div>
+                        <p class="text-slate-500 text-sm leading-relaxed">Envolve análise correta do grupo e antecipação estratégica.</p>
+                    </div>
+                </div>
+                <div class="mito-card bg-white/80 backdrop-blur-sm p-8 rounded-[2rem] border border-white/50 flex flex-col">
+                    <div class="mb-6 space-y-3">
+                        <div class="text-rose-400 font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2"><i data-lucide="x-circle" class="w-4 h-4"></i> Mito</div>
+                        <h4 class="text-lg md:text-xl font-black text-slate-800 leading-tight">“É só sorte”</h4>
+                    </div>
+                    <div class="w-12 h-[1px] bg-slate-100 mx-auto mb-6"></div>
+                    <div class="space-y-3">
+                        <div class="text-cyan-500 font-black text-[10px] uppercase tracking-widest flex items-center justify-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> Verdade</div>
+                        <p class="text-slate-500 text-sm leading-relaxed">Planejamento técnica acelera resultados e aumenta chances reais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ HISTÓRIAS -->
+    <section id="historias" class="py-20 md:py-32 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24">
+            <div class="text-center mb-12 md:mb-16 space-y-4">
+                <span class="text-blue-600 font-black text-xs uppercase tracking-[0.3em]">Resultados Reais</span>
+                <h3 class="text-3xl md:text-4xl font-black text-blue-950">Histórias que inspiram</h3>
+            </div>
+            <div class="glass p-1 md:p-2 rounded-[2.5rem] md:rounded-[3.5rem] border-slate-200 shadow-2xl max-w-5xl mx-auto overflow-hidden">
+                <div class="bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden grid lg:grid-cols-2">
+                    <div class="relative h-[300px] md:h-[400px] lg:h-auto">
+                        <img src="https://i.postimg.cc/Z5x23GjR/contemplador.jpg" alt="Cliente Contemplado" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 md:p-14 lg:p-16 flex flex-col justify-center space-y-6 md:space-y-8">
+                        <div class="space-y-4">
+                            <h4 class="text-2xl md:text-3xl font-black text-blue-900 leading-tight">"A emoção de receber a chave em apenas 4 meses."</h4>
+                            <p class="text-slate-600 text-base md:text-lg italic">"Com a estratégia de lance fixo do Francisco, consegui minha casa antes do esperado."</p>
+                        </div>
+                        <p class="font-bold text-blue-950 text-lg md:text-xl">Jorge Dias <span class="block text-slate-400 text-xs md:text-sm font-medium italic">Contemplado Porto Seguro</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ DEPOIMENTOS GRID -->
+    <section id="depoimentos" class="py-20 md:py-32 bg-slate-50 overflow-hidden">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24">
+            <div class="text-center mb-12 md:mb-20 space-y-4">
+                <h3 class="text-3xl md:text-5xl font-black text-blue-950 uppercase italic leading-tight">Clientes Realizados</h3>
+                <p class="text-slate-500 text-base md:text-lg max-w-2xl mx-auto">Excelência reconhecida por quem busca resultados sólidos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="testimonial-card bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 flex flex-col shadow-sm">
+                    <div class="flex gap-1 mb-4 md:mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed italic mb-6 md:mb-8 flex-grow">
+                        "Realizei meu sonho de ter a casa própria com o suporte do Francisco. Atendimento premium."
+                    </p>
+                    <div class="pt-4 md:pt-6 border-t border-slate-50">
+                        <p class="font-black text-blue-950 text-sm md:text-base">João Silva</p>
+                        <p class="text-slate-400 text-[10px] font-medium uppercase tracking-wider">Cliente de Imóvel</p>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 flex flex-col shadow-sm">
+                    <div class="flex gap-1 mb-4 md:mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed italic mb-6 md:mb-8 flex-grow">
+                        "Troquei de carro sem juros de banco. A estratégia de lance foi perfeita."
+                    </p>
+                    <div class="pt-4 md:pt-6 border-t border-slate-50">
+                        <p class="font-black text-blue-950 text-sm md:text-base">Maria Oliveira</p>
+                        <p class="text-slate-400 text-[10px] font-medium uppercase tracking-wider">Cliente de Veículo</p>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 flex flex-col shadow-sm">
+                    <div class="flex gap-1 mb-4 md:mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed italic mb-6 md:mb-8 flex-grow">
+                        "O uso do FGTS mudou o meu planejamento. Contemplação rápida e segura."
+                    </p>
+                    <div class="pt-4 md:pt-6 border-t border-slate-50">
+                        <p class="font-black text-blue-950 text-sm md:text-base">Ricardo Pereira</p>
+                        <p class="text-slate-400 text-[10px] font-medium uppercase tracking-wider">Investidor</p>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 flex flex-col shadow-sm">
+                    <div class="flex gap-1 mb-4 md:mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i><i data-lucide="star" class="w-4 h-4 fill-cyan-400 text-cyan-400"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed italic mb-6 md:mb-8 flex-grow">
+                        "Consultoria que faz a diferença. Agora entendo como o sistema realmente funciona."
+                    </p>
+                    <div class="pt-4 md:pt-6 border-t border-slate-50">
+                        <p class="font-black text-blue-950 text-sm md:text-base">Ana Beatriz</p>
+                        <p class="text-slate-400 text-[10px] font-medium uppercase tracking-wider">Imóvel de Luxo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ FAQ -->
+    <section id="faq" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 max-w-4xl text-center">
+            <span class="text-blue-600 font-black text-xs uppercase tracking-[0.3em]">Suporte</span>
+            <h3 class="text-3xl md:text-4xl font-black text-blue-950 mt-4 italic uppercase mb-12">Dúvidas Frequentes</h3>
+            <div class="space-y-4 text-left">
+                <div class="group border border-slate-100 rounded-[2rem] overflow-hidden hover:border-blue-200 transition-colors">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 md:p-8 text-left font-bold text-blue-950 flex justify-between items-center bg-slate-50/50 group-hover:bg-white transition-all">
+                        <span class="text-sm md:text-lg">Qual o valor mínimo para começar?</span>
+                        <div class="w-8 h-8 md:w-10 md:h-10 rounded-full glass border-blue-900/10 flex items-center justify-center transition-transform faq-icon"><i data-lucide="plus" class="w-4 h-4"></i></div>
+                    </button>
+                    <div class="faq-content hidden p-6 md:p-8 border-t border-slate-50 text-slate-500 leading-relaxed bg-white text-sm">
+                        Planos flexíveis a partir de parcelas que respeitam seu orçamento. Consultamos o crédito ideal para seu perfil.
+                    </div>
+                </div>
+                <div class="group border border-slate-100 rounded-[2rem] overflow-hidden hover:border-blue-200 transition-colors">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 md:p-8 text-left font-bold text-blue-950 flex justify-between items-center bg-slate-50/50 group-hover:bg-white transition-all">
+                        <span class="text-sm md:text-lg">O consórcio tem juros?</span>
+                        <div class="w-8 h-8 md:w-10 md:h-10 rounded-full glass border-blue-900/10 flex items-center justify-center transition-transform faq-icon"><i data-lucide="plus" class="w-4 h-4"></i></div>
+                    </button>
+                    <div class="faq-content hidden p-6 md:p-8 border-t border-slate-50 text-slate-500 leading-relaxed bg-white text-sm">
+                        Não. Existe apenas uma taxa de administração fixa diluída no prazo, tornando-o muito mais barato que financiamentos.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🌟 SEÇÃO CTA FINAL REESTILIZADA -->
+    <section id="contato" class="py-24 md:py-32 bg-blue-950 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(0,229,255,0.08),transparent)] pointer-events-none"></div>
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+            <div class="glass p-8 md:p-20 rounded-[3rem] md:rounded-[5rem] flex flex-col items-center text-center gap-6 md:gap-10 border-white/10 shadow-[0_0_100px_rgba(0,0,0,0.5)]">
+                <div class="space-y-4">
+                    <span class="text-cyan-400 font-bold text-[10px] md:text-xs uppercase tracking-[0.5em] block">Pronto para o próximo passo?</span>
+                    <h3 class="text-3xl md:text-5xl lg:text-7xl font-black text-white uppercase italic leading-[1.1] max-w-4xl">
+                        Seu futuro não precisa <br> ser um plano distante.
+                    </h3>
+                </div>
+                <p class="text-blue-100/70 text-base md:text-xl max-w-2xl font-light">
+                    Agende uma consultoria estratégica gratuita e descubra como o consórcio Porto Seguro pode acelerar suas conquistas.
+                </p>
+                <a href="https://wa.me/5515991668687" class="animate-gradient-cta text-blue-950 px-10 md:px-16 py-5 md:py-7 rounded-2xl md:rounded-3xl font-black text-lg md:text-2xl flex items-center gap-4 hover:scale-105 transition-all shadow-2xl hover:shadow-cyan-400/50">
+                    FALAR COM FRANCISCO <i data-lucide="message-square" class="w-6 h-6 md:w-8 md:h-8"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏛️ RODAPÉ REESTILIZADO -->
+    <footer class="bg-[#000d1a] pt-20 pb-10 text-slate-400 border-t border-white/5">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                <!-- Branding -->
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-white font-black text-lg">Francisco Melo</h4>
+                        <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mt-1">Consultoria Especializada</p>
+                    </div>
+                    <p class="text-sm leading-relaxed">Referência em estratégias de contemplação Porto Seguro, ajudando famílias e investidores a construir patrimônio real.</p>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="space-y-6">
+                    <h5 class="text-white font-bold text-sm uppercase tracking-widest">Navegação</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="hover:text-cyan-400 transition-colors">Início</a></li>
+                        <li><a href="#consultoria" class="hover:text-cyan-400 transition-colors">Sobre Consultoria</a></li>
+                        <li><a href="#tipos" class="hover:text-cyan-400 transition-colors">Nossos Planos</a></li>
+                        <li><a href="#historias" class="hover:text-cyan-400 transition-colors">Casos de Sucesso</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div class="space-y-6">
+                    <h5 class="text-white font-bold text-sm uppercase tracking-widest">Contato Direto</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i>
+                            <span>(15) 99166-8687</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
+                            <span>contato@franciscomelo.com.br</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Trust -->
+                <div class="space-y-6">
+                    <h5 class="text-white font-bold text-sm uppercase tracking-widest">Credibilidade</h5>
+                    <div class="flex items-center gap-3 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all">
+                        <img src="https://upload.wikimedia.org/wikipedia/pt/1/1b/Logo_Porto_Seguro.png" alt="Porto Seguro Logo" class="h-10 object-contain invert">
+                        <span class="text-[10px] font-bold leading-tight">CONSULTOR <br> CERTIFICADO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] md:text-xs">
+                <p>© 2024 Francisco Melo • Todos os direitos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            content.classList.toggle('hidden');
+            const icon = btn.querySelector('.faq-icon');
+            icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(45deg)';
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.querySelector('.glass-dark').classList.add('shadow-cyan-500/10');
+            } else {
+                header.classList.remove('py-2');
+                header.querySelector('.glass-dark').classList.remove('shadow-cyan-500/10');
+            }
+        });
+    </script>
+</body>
+</html>
